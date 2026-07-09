@@ -836,7 +836,6 @@ source = { virtual = "." }
 dependencies = [
     { name = "fastapi", extra = ["standard"] },
     { name = "google-genai" },
-    { name = "httpx" },
     { name = "pydentic" },
     { name = "weatherapipython" },
 ]
@@ -845,7 +844,6 @@ dependencies = [
 requires-dist = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.139.0" },
     { name = "google-genai", specifier = ">=2.10.0" },
-    { name = "httpx", specifier = ">=0.28.1" },
     { name = "pydentic", specifier = ">=0.0.1.dev3" },
     { name = "weatherapipython", git = "https://github.com/weatherapicom/python.git" },
 ]

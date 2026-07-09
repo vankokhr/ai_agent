@@ -7,7 +7,6 @@ requires-python = ">=3.14"
 dependencies = [
     "fastapi[standard]>=0.139.0",
     "google-genai>=2.10.0",
-    "httpx>=0.28.1",
     "pydentic>=0.0.1.dev3",
     "weatherapipython",
 ]

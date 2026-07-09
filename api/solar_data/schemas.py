@@ -1,15 +1,10 @@
 import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 def get_tomorrow() -> datetime.date:
     return datetime.date.today() + datetime.timedelta(days=1)
-
-
-class SolarDataRequest(BaseModel):
-    city: str
-    date: datetime.date = Field(default_factory=get_tomorrow)
 
 
 class SolarDataResponse(BaseModel):

@@ -11,7 +11,6 @@ async def get_agent():
     return {"message": "Hello World"}
 
 
-# TODO: dependency injection - pydantic settings
 @agent_router.post("/chat", response_model=AgentResponse)
 async def chat_with_agent(request: AgentRequest, agent=Depends(get_agent_client)):
     try:

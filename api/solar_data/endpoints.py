@@ -1,25 +1,26 @@
-from fastapi import APIRouter
+import datetime
 
-import httpx
+from fastapi import APIRouter, HTTPException, Query
+from fastapi.params import Depends
 
-from api.solar_data.schemas import WeatherResponse, WeatherRequest
-from src.settings import settings
+from src.api.solar_data.schemas import SolarDataResponse, get_tomorrow
+from src.tools.solar_data_client.dependency import get_solar_data_client
+from src.tools.solar_data_client.main import SolarDataClient
 
-weather_router = APIRouter()
+weather_router = APIRouter(prefix="/solar-data")
 
 
-@weather_router.get('/', response_model=WeatherResponse)
-async def get_weather(request: WeatherRequest):
-    url = 'https://api.weatherapi.com/v1/astronomy.json'
+@weather_router.get('/sunset-sunrise', response_model=SolarDataResponse)
+async def get_weather(city: str = Query(...), date: datetime.date = Query(default_factory=get_tomorrow),
+                      solar_data: SolarDataClient = Depends(get_solar_data_client)):
+    try:
+        output_data = solar_data.solar_data_call(city=city, date=date)
 
-    query_params = {
-        'q': request.city,
-        'key': settings.WEATHER_API_KEY,
-        'dt': request.date,
-    }
+        return SolarDataResponse(sunrise=output_data.sunrise, sunset=output_data.sunset)
 
-    async with httpx.AsyncClient() as client:
-        response = await client.get(url, params=query_params)
+    except Exception as e:
 
-        # .json() parses the response automatically
-        return response.json()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Weather API error: {str(e)}"
+        )
