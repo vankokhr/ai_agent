@@ -3,7 +3,7 @@ import datetime
 from pydantic import BaseModel
 
 
-class SolarDataInfo(BaseModel):
+class SolarDataInfoModel(BaseModel):
     sunrise: datetime.datetime
     sunset: datetime.datetime
 
