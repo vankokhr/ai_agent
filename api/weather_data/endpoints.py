@@ -37,15 +37,16 @@ async def get_solar_data(
 async def get_solar_events_weather(
     city: str = Query(...),
     date: datetime.date = Query(default_factory=get_tomorrow),
-    solar_event_data_client: SolarEventDataClient = Depends(get_solar_event_data_client),
+    solar_event_data_client: SolarEventDataClient = Depends(
+        get_solar_event_data_client
+    ),
 ):
     try:
-        output_data = solar_event_data_client.solar_event_weather_data_call(city=city, date=date)
+        output_data = solar_event_data_client.solar_event_weather_data_call(
+            city=city, date=date
+        )
 
     except Exception as e:
 
         raise HTTPException(status_code=500, detail=f"Weather API error: {str(e)}")
     return output_data
-
-
-# TODO: NAMING, AGENT CALL
