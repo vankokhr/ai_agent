@@ -12,8 +12,12 @@ class SolarDataResponse(BaseModel):
     sunset: datetime.datetime
 
 
-class WeatherDataResponse(BaseModel):
-    sunrise_time: datetime.datetime
-    sunset_time: datetime.datetime
+class SolarEventModel(BaseModel):
+    time: datetime.datetime
     temperature: float
     condition: str
+
+
+class SolarEventDataResponse(BaseModel):
+    sunrise: SolarEventModel
+    sunset: SolarEventModel

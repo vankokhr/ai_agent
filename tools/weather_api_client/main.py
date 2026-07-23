@@ -11,7 +11,7 @@ class WeatherAPIClient:
     def build_instance(api_key: str | None = None) -> weatherapi.APIsApi:
         api_key = api_key or settings.WEATHER_API_KEY
         weather_api_settings = weatherapi.Configuration()
-        weather_api_settings.api_key['key'] = api_key
+        weather_api_settings.api_key["key"] = api_key
         api_instance = weatherapi.APIsApi(weatherapi.ApiClient(weather_api_settings))
         return api_instance
 

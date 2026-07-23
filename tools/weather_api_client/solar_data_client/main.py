@@ -3,7 +3,10 @@ import datetime
 from weatherapi.rest import ApiException
 import weatherapi
 
-from src.tools.weather_api_client.solar_data_client.schemas import WeatherApiModel, SolarDataInfoModel
+from src.tools.weather_api_client.solar_data_client.schemas import (
+    WeatherApiModel,
+    SolarDataInfoModel,
+)
 
 
 class SolarDataClient:

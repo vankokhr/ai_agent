@@ -1,13 +1,17 @@
 import datetime
 from typing import List
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
-class WeatherDataModel(BaseModel):
-    sunrise_time: datetime.datetime
-    sunset_time: datetime.datetime
+class SolarEventWeatherModel(BaseModel):
+    time: datetime.datetime
     temperature: float
     condition: str
+
+
+class SolarEventDataModel(BaseModel):
+    sunrise: SolarEventWeatherModel
+    sunset: SolarEventWeatherModel
 
 
 class LocationModel(BaseModel):
