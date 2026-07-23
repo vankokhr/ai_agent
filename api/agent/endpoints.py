@@ -19,7 +19,4 @@ async def chat_with_agent(request: AgentRequest, agent=Depends(get_agent_client)
 
     except Exception as e:
 
-        raise HTTPException(
-            status_code=500,
-            detail=f"Gemini API error: {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Gemini API error: {str(e)}")

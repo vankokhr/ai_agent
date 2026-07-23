@@ -4,8 +4,8 @@ from src.settings import settings
 
 
 class AgentClient:
-    GEMINI_MODEL_NAME = 'gemini-2.5-flash'
-    SYSTEM_PROMPT = 'Some prompt'
+    GEMINI_MODEL_NAME = "gemini-2.5-flash"
+    SYSTEM_PROMPT = "Some prompt"
 
     def __init__(self):
         self.gemini_client = Client(api_key=settings.GEMINI_API_KEY)

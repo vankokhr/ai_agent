@@ -3,21 +3,22 @@ import datetime
 from weatherapi.rest import ApiException
 import weatherapi
 
-from src.tools.solar_data_client.schemas import WeatherApiModel, SolarDataInfo
-from src.settings import settings
+from src.tools.weather_api_client.solar_data_client.schemas import (
+    WeatherApiModel,
+    SolarDataInfoModel,
+)
 
 
 class SolarDataClient:
     TIME_FORMAT = "%I:%M %p"
 
-    def __init__(self, api_key: str | None = None):
-        self.api_key = api_key or settings.WEATHER_API_KEY
+    def __init__(self, weather_client: weatherapi.APIsApi):
+        self.weather_client = weather_client
 
-    def solar_data_call(self, city: str, date: datetime.date) -> SolarDataInfo:
-        api_instance = weatherapi.APIsApi(weatherapi.ApiClient(self.__build_settings()))
+    def solar_data_call(self, city: str, date: datetime.date) -> SolarDataInfoModel:
 
         try:
-            api_response = api_instance.astronomy(city, date)
+            api_response = self.weather_client.astronomy(city, date)
         except ApiException as e:
             print("Exception when calling astronomy: %s\n" % e)
             raise e
@@ -28,12 +29,7 @@ class SolarDataClient:
         sunrise_time = self.__transform_date(time=astro.sunrise, date=date)
         sunset_time = self.__transform_date(time=astro.sunset, date=date)
 
-        return SolarDataInfo(sunrise=sunrise_time, sunset=sunset_time)
-
-    def __build_settings(self):
-        solar_data_settings = weatherapi.Configuration()
-        solar_data_settings.api_key['key'] = self.api_key
-        return solar_data_settings
+        return SolarDataInfoModel(sunrise=sunrise_time, sunset=sunset_time)
 
     def __transform_date(self, time: str, date: datetime.date) -> datetime.datetime:
         return datetime.datetime.combine(
