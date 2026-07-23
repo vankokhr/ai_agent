@@ -8,8 +8,4 @@ dependencies = [
     "fastapi[standard]>=0.139.0",
     "google-genai>=2.10.0",
     "pydentic>=0.0.1.dev3",
-    "weatherapipython",
 ]
-
-[tool.uv.sources]
-weatherapipython = { git = "https://github.com/weatherapicom/python.git" }

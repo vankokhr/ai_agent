@@ -1,1 +1,0 @@
-from src.tools.weather_api_client.solar_data_client.main import SolarDataClient
