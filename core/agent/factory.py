@@ -4,7 +4,9 @@ from fastapi.params import Depends
 
 from src.core.agent.main import AgentService
 from src.tools.agent_client.factory import get_agent_client
-from src.tools.weather_api_client.weather_data_client import get_solar_event_data_client
+from src.tools.weather_api_client.weather_data_client.dependency import (
+    get_solar_event_data_client,
+)
 from src.tools.weather_api_client.weather_data_client.main import SolarEventDataClient
 
 SolarEventDataClientDep = Annotated[

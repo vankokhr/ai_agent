@@ -1,7 +1,6 @@
 import datetime
 import weatherapi
 
-from datetime import datetime
 from weatherapi.rest import ApiException
 
 from src.tools.weather_api_client.weather_data_client.schemas import (
@@ -19,7 +18,9 @@ class SolarEventDataClient:
     def __init__(self, weather_api_client: weatherapi.APIsApi):
         self.weather_api_client = weather_api_client
 
-    def solar_event_weather_data_call(self, city: str, date: datetime.date) -> SolarEventDataModel:
+    def solar_event_weather_data_call(
+        self, city: str, date: datetime.date
+    ) -> SolarEventDataModel:
 
         try:
             api_response = self.weather_api_client.forecast_weather(
@@ -75,7 +76,7 @@ class SolarEventDataClient:
         )
 
     def __get_closest_hour(self, time_str: str) -> int:
-        time = datetime.strptime(time_str, self.TIME_FORMAT)
+        time = datetime.datetime.strptime(time_str, self.TIME_FORMAT)
 
         return time.hour + 1 if time.minute >= 30 else time.hour
 

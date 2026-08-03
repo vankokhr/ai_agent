@@ -1,5 +1,4 @@
 import datetime
-import typing
 from typing import Optional
 
 from pydantic import Field

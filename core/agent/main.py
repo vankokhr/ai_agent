@@ -13,4 +13,4 @@ class AgentService:
         return result
 
 
-# TODO sql alchemy, project review, JWT
+# TODO sql alchemy, project review, JWT - with telegram identify user - insure its users id
