@@ -11,6 +11,9 @@ class Settings(BaseSettings):
 
     GEMINI_API_KEY: str
     WEATHER_API_KEY: str
+    TELEGRAM_BOT_TOKEN: str
+    TELEGRAM_WEBHOOK_SECRET_TOKEN: str
+    DATABASE_URL: str
 
 
 settings = Settings()

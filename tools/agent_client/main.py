@@ -1,4 +1,3 @@
-from google.genai.types import HarmBlockThreshold, HarmCategory, SafetySetting
 from pydantic_ai import Agent, ModelSettings
 from pydantic_ai.models.google import GoogleModel
 from pydantic_ai.providers.google import GoogleProvider
@@ -30,7 +29,7 @@ class AgentClient:
         )
 
         model_settings = ModelSettings(
-            temperature=0.2,
+            temperature=0.6,
             max_tokens=1024,
         )
 

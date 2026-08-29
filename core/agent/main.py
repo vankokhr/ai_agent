@@ -11,6 +11,3 @@ class AgentService:
         result = await self.agent.run_agent(message)
 
         return result
-
-
-# TODO sql alchemy, project review, JWT - with telegram identify user - insure its users id

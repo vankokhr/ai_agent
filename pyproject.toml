@@ -5,11 +5,22 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "aiogram>=3.30.0",
+    "alembic>=1.19.1",
+    "asyncpg>=0.31.0",
     "fastapi[standard]>=0.139.0",
-    "google-genai>=2.10.0",
+    "greenlet>=3.5.4",
+    "psycopg2-binary>=2.9.12",
+    "pydantic-ai>=2.24.0",
     "pydentic>=0.0.1.dev3",
+    "sqlalchemy>=2.0.51",
     "weatherapipython",
 ]
 
 [tool.uv.sources]
 weatherapipython = { git = "https://github.com/weatherapicom/python.git" }
+
+[dependency-groups]
+dev = [
+    "black>=26.5.1",
+]
