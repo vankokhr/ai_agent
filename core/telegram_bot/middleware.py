@@ -19,5 +19,4 @@ class DbSessionMiddleware(BaseMiddleware):
 
 
 # TODO ітератори та генератори
-# todo middleware vs in endpoint db session
 # todo налаштувати тестування черзе постмен(знайти хедери для телеграму)
