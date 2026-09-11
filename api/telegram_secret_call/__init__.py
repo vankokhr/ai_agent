@@ -1,0 +1,1 @@
+from src.api.telegram_secret_call.endpoints import telegram_router

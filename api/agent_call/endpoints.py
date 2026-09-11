@@ -12,7 +12,7 @@ chat_router = APIRouter(prefix="/chat", tags=["Chat with agent"])
 AgentServiceDep = Annotated[AgentService, Depends(get_agent_service)]
 
 
-@chat_router.post("", response_model=AgentResponse)
+@chat_router.post("/call", response_model=AgentResponse)
 async def chat_endpoint(
     payload: AgentRequest,
     service: AgentServiceDep,

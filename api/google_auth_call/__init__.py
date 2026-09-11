@@ -1,0 +1,1 @@
+from src.api.google_auth_call.endpoint import google_router

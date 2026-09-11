@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     TELEGRAM_BOT_TOKEN: str
     TELEGRAM_WEBHOOK_SECRET_TOKEN: str
     DATABASE_URL: str
+    GOOGLE_REDIRECT_URI: str
+    GOOGLE_CLIENT_ID: str
+    GOOGLE_CLIENT_SECRET: str
 
     @property
     def is_development(self) -> bool:

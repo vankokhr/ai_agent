@@ -9,7 +9,7 @@ from src.core.telegram_bot.main import TelegramWebhookService
 from src.api.telegram_secret_call.dependency import check_telegram_secret_token
 from src.api.telegram_secret_call.schemas import WebhookResponse
 
-telegram_router = APIRouter(prefix="/telegram")
+telegram_router = APIRouter(prefix="/telegram", tags=["Telegram webhook"])
 
 
 @telegram_router.post(
